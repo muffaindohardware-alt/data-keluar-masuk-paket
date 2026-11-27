@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard Paket Perbaikan Alat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+<symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></symbol>
+<symbol id="i-pkg" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m14 6 4 4"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.5v.5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+</defs></svg>
+<script>const IC=(n,c)=>`<svg class="ic${c?" "+c:""}"><use href="#i-${n}"/></svg>`</script>
+
+<div id="login" hidden>
+ <form class="lc" id="lf">
+  <div class="lg"><svg class="ic"><use href="#i-pkg"/></svg></div>
+  <h1>Paket Perbaikan Alat</h1>
+  <div class="mut">Masuk dengan akun Hardware atau Customer Service</div>
+  <label>Username<input id="lu" autocomplete="username" required></label>
+  <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+  <div id="err"></div>
+  <button class="p" style="width:100%;margin-top:6px;justify-content:center"><svg class="ic"><use href="#i-lock"/></svg>Masuk</button>
+ </form>
+</div>
+
+<div id="app" hidden>
+ <aside id="sb">
+  <div class="pf"><div class="av" id="av">H</div><div><b id="un">-</b><small id="ur">-</small></div></div>
+  <nav>
+   <button data-v="dash" class="on"><svg class="ic"><use href="#i-home"/></svg>Dashboard</button>
+   <button data-v="all"><svg class="ic"><use href="#i-table"/></svg>Semua Data Paket</button>
+   <div class="grp" id="g1"><button class="gh" data-g="g1">Tambah data<svg class="ic"><use href="#i-chev"/></svg></button><div class="gb">
+    <button id="aP"><svg class="ic"><use href="#i-pkg"/></svg>Tambah Paket</button>
+    <button id="aL"><svg class="ic"><use href="#i-pin"/></svg>Tambah Lokasi</button>
+    <button id="aA"><svg class="ic"><use href="#i-tool"/></svg>Tambah Alat</button></div></div>
+   <div class="grp" id="g2"><button class="gh" data-g="g2">Data master<svg class="ic"><use href="#i-chev"/></svg></button><div class="gb">
+    <button data-v="lok"><svg class="ic"><use href="#i-pin"/></svg>Daftar Lokasi</button>
+    <button data-v="alat"><svg class="ic"><use href="#i-tool"/></svg>Daftar Alat</button></div></div>
+  </nav>
+  <button class="lo" id="lo"><svg class="ic"><use href="#i-out"/></svg>Logout</button>
+ </aside>
+ <div id="bk"></div>
+ <main>
+  <div class="top">
+   <button id="mb"><svg class="ic"><use href="#i-menu"/></svg>Menu</button>
+   <div class="sp"><h2 id="ti">Dashboard</h2><div class="sub mut">Data keluar masuk paket perbaikan alat</div></div>
+   <button id="th"></button>
+  </div>
+  <div id="dis"></div>
+
+  <section id="v-dash">
+   <div class="hero"><div><div>Ringkasan operasional</div><h3>Paket Keluar Masuk</h3><p>Pantau paket belum dikirim, terkirim, belum kembali, dan selesai.</p></div><div class="chip"><svg class="ic"><use href="#i-cal"/></svg><span id="clk"></span></div></div>
+   <div class="cards">
+    <div class="cd"><div class="it" style="background:var(--ub);color:var(--ut)"><svg class="ic"><use href="#i-clock"/></svg></div><div><div class="l">Belum dikirim</div><div class="n" id="c1">0</div><div class="t" id="c1s"></div></div></div>
+    <div class="cd"><div class="it" style="background:var(--ba);color:var(--bt)"><svg class="ic"><use href="#i-truck"/></svg></div><div><div class="l">Total terkirim</div><div class="n" id="c2">0</div><div class="t">paket</div></div></div>
+    <div class="cd"><div class="it" style="background:var(--wa);color:var(--wt)"><svg class="ic"><use href="#i-undo"/></svg></div><div><div class="l">Belum kembali</div><div class="n" id="c3">0</div><div class="t">paket</div></div></div>
+    <div class="cd"><div class="it" style="background:var(--soft);color:var(--g)"><svg class="ic"><use href="#i-ok"/></svg></div><div><div class="l">Selesai</div><div class="n" id="c4">0</div><div class="t">paket</div></div></div>
+   </div>
+   <div class="box"><div class="bh"><h4><svg class="ic"><use href="#i-chart"/></svg>Tren 6 Bulan</h4><span class="mut"><b style="color:var(--g)">&#9632;</b> Semua paket &nbsp;<b style="color:#f59e0b">&#9632;</b> Belum kembali</span></div><div class="ch" id="ch"></div></div>
+   <div class="box"><div class="bh"><h4><svg class="ic"><use href="#i-table"/></svg>5 Data Terakhir</h4><button class="s" data-v="all">Lihat semua</button></div><div class="tw"><table><thead id="h1"></thead><tbody id="t1"></tbody></table></div></div>
+  </section>
+
+  <section id="v-all" hidden>
+   <div class="box" style="margin-top:14px">
+    <div class="bh"><h4><svg class="ic"><use href="#i-table"/></svg>Semua Data Paket</h4><button class="p" id="aP2"><svg class="ic"><use href="#i-plus"/></svg>Tambah Paket</button></div>
+    <div class="fl">
+     <input type="search" id="q" placeholder="Cari lokasi, kendala, resi, barang…">
+     <select id="fb"></select><select id="fy"></select>
+     <select id="fs"><option value="">Semua status</option><option value="bd">Belum dikirim (semua)</option><option value="urgent">- Urgent</option><option value="segera">- Segera</option><option value="terkirim">Terkirim</option><option value="belum">Belum kembali</option><option value="selesai">Selesai</option></select>
+    </div>
+    <div class="fl" style="margin:10px 0"><button id="x1"><svg class="ic"><use href="#i-dl"/></svg>Export Terkirim</button><button id="x2"><svg class="ic"><use href="#i-dl"/></svg>Export Belum Kembali</button><span class="mut" id="cnt" style="align-self:center"></span></div>
+    <div class="tw"><table><thead id="h2"></thead><tbody id="t2"></tbody></table></div>
+   </div>
+  </section>
+
+  <section id="v-m" hidden>
+   <div class="box" style="margin-top:14px"><div class="bh"><h4 id="mt"></h4><button class="p" id="am"><svg class="ic"><use href="#i-plus"/></svg>Tambah</button></div>
+    <div class="fl" id="mf" style="margin-bottom:10px"><input type="search" id="mq" placeholder="Cari lokasi…"><select id="mc"></select></div>
+    <div class="tw"><table style="min-width:420px"><thead id="h3"></thead><tbody id="t3"></tbody></table></div></div>
+  </section>
+ </main>
+</div>
+
+<dialog id="dp"><form id="fp">
+ <b id="dpt"></b>
+ <label>Dikirim ke (ketik untuk mencari lokasi)<input id="lk" list="lkl" required autocomplete="off"><datalist id="lkl"></datalist></label>
+ <label>Status<select id="st"><optgroup label="Belum dikirim"><option value="urgent">Urgent</option><option value="segera">Segera</option></optgroup><optgroup label="Sudah dikirim"><option value="terkirim">Terkirim</option><option value="belum">Belum kembali</option><option value="selesai">Selesai</option></optgroup></select></label>
+ <div class="r2"><label>Tanggal<input type="date" id="tg" required></label><label>Ekspedisi<input id="ex" list="exl"><datalist id="exl"><option>JNE</option><option>J&amp;T</option><option>SiCepat</option><option>Anteraja</option><option>POS</option></datalist></label></div>
+ <label>Kendala<input id="kd" required></label>
+ <label>Keterangan<input id="kt"></label>
+ <label>Resi pengiriman<input id="rs"></label>
+ <label>Nama alat dan jumlah belum kembali ke admin stock<textarea id="br" rows="2"></textarea></label>
+ <div class="ap"><select id="al"></select><input id="aq" type="number" min="1" value="1"><button type="button" class="s" id="ab"><svg class="ic"><use href="#i-plus"/></svg>Alat</button></div>
+ <div class="ac"><button type="button" id="px">Batal</button><button type="button" class="s" id="ph" hidden>Hapus</button><button type="submit" class="p"><svg class="ic"><use href="#i-ok"/></svg>Simpan</button></div>
+</form></dialog>
+
+<dialog id="dm"><form id="fm">
+ <b id="dmt"></b>
+ <label>Nama<input id="mn" required></label>
+ <label id="mkw">Kategori<select id="mkat"></select></label>
+ <div class="ac"><button type="button" id="mx">Batal</button><button type="button" class="s" id="mh" hidden>Hapus</button><button type="submit" class="p"><svg class="ic"><use href="#i-ok"/></svg>Simpan</button></div>
+</form></dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
