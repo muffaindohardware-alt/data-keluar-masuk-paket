@@ -39,8 +39,8 @@ app.use(express.static(path.join(__dirname, "public")));
 
 /* ---------- helper ---------- */
 const ROLE = { hardware: "Hardware", cs: "Customer Service" };
-const STATUS = ["urgent", "segera", "terkirim", "belum", "selesai"];
-const LABEL = { urgent: "Belum Dikirim - Urgent", segera: "Belum Dikirim - Segera", terkirim: "Terkirim", belum: "Belum Kembali", selesai: "Selesai" };
+const STATUS = ["urgent", "segera", "terkirim", "belum", "selesai", "dari_lokasi"];
+const LABEL = { urgent: "Belum Dikirim - Urgent", segera: "Belum Dikirim - Segera", terkirim: "Terkirim", belum: "Belum Kembali", selesai: "Selesai", dari_lokasi: "Kiriman dari Lokasi" };
 const BULAN = ["", "januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september", "oktober", "november", "desember"];
 const bad = (m, status = 400) => Object.assign(new Error(m), { status });
 const t = (v) => String(v == null ? "" : v).trim();
@@ -167,7 +167,7 @@ app.get("/api/export/:jenis", auth, wrap(async (req, res) => {
   const w = [], a = [];
   if (tahun) { w.push("YEAR(p.tanggal)=?"); a.push(tahun); }
   if (bulan) { w.push("MONTH(p.tanggal)=?"); a.push(bulan); }
-  w.push(jenis === "terkirim" ? "p.status NOT IN ('urgent','segera')" : "p.status='belum'");
+  w.push(jenis === "terkirim" ? "p.status IN ('terkirim','belum','selesai')" : "p.status='belum'");
   const [rows] = await pool.query(SEL_PAKET + " WHERE " + w.join(" AND ") + " ORDER BY p.tanggal, p.id_paket", a);
   if (!rows.length) throw bad("Tidak ada data pada bulan dan tahun yang dipilih.", 404);
 

@@ -225,7 +225,7 @@ CREATE TABLE `paket` (
   `resi` varchar(60) NOT NULL DEFAULT '',
   `ekspedisi` varchar(30) NOT NULL DEFAULT '',
   `barang` text NOT NULL,
-  `status` enum('urgent','segera','terkirim','belum','selesai') NOT NULL DEFAULT 'urgent',
+  `status` enum('urgent','segera','terkirim','belum','selesai','dari_lokasi') NOT NULL DEFAULT 'urgent',
   `dibuat_oleh` varchar(50) NOT NULL DEFAULT '',
   `diubah_oleh` varchar(50) NOT NULL DEFAULT '',
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,

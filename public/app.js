@@ -1,8 +1,8 @@
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LB={urgent:"Belum Dikirim · Urgent",segera:"Belum Dikirim · Segera",terkirim:"Terkirim",belum:"Belum Kembali",selesai:"Selesai"};
-const BI={urgent:"warn",segera:"clock",terkirim:"truck",belum:"undo",selesai:"ok"};
+const LB={urgent:"Belum Dikirim · Urgent",segera:"Belum Dikirim · Segera",terkirim:"Terkirim",belum:"Belum Kembali",selesai:"Selesai",dari_lokasi:"Kiriman dari Lokasi"};
+const BI={urgent:"warn",segera:"clock",terkirim:"truck",belum:"undo",selesai:"ok",dari_lokasi:"inbox"};
 const KAT=[["Rutan","Rumah Tahanan Negara"],["Lapas","Lembaga Pemasyarakatan"],["LPN","Lapas Narkotika"],["LPP","Lapas Perempuan"],["LPKA","Pembinaan Khusus Anak"],["RTP","Rumah Tahanan Pusat"],["Ponpes","Pondok Pesantren"],["Sekolah","Sekolah"],["Lainnya","Teknisi, hardware, admin, lainnya"]];
 const BL=["Semua bulan","Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
 const S={paket:[],lokasi:[],alat:[]};
@@ -11,6 +11,7 @@ const fd=s=>s?s.split("-").reverse().join("/"):"";
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const today=()=>new Date().toISOString().slice(0,10);
 const BD=x=>x.status==="urgent"||x.status==="segera";
+const SENT=x=>["terkirim","belum","selesai"].includes(x.status);
 
 /* ---- tema ---- */
 function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem("dp_th",t)}catch(e){}$("th").innerHTML=IC(t==="dark"?"sun":"moon")+'<span id="thl">'+(t==="dark"?"Tema Terang":"Tema Gelap")+"</span>"}
@@ -75,7 +76,7 @@ function render(){
   if(!me)return;
   const P=S.paket,u=P.filter(x=>x.status==="urgent").length,sg=P.filter(x=>x.status==="segera").length;
   $("c1").textContent=u+sg;$("c1s").textContent=u+" urgent · "+sg+" segera";
-  $("c2").textContent=P.filter(x=>!BD(x)).length;$("c3").textContent=P.filter(x=>x.status==="belum").length;$("c4").textContent=P.filter(x=>x.status==="selesai").length;
+  $("c2").textContent=P.filter(SENT).length;$("c5").textContent=P.filter(x=>x.status==="dari_lokasi").length;$("c3").textContent=P.filter(x=>x.status==="belum").length;$("c4").textContent=P.filter(x=>x.status==="selesai").length;
   if(view==="dash"){
     $("h1").innerHTML=HEAD;$("t1").innerHTML=rows(P.slice().sort(byDate).slice(0,5));
     const ms=P.map(x=>(x.tgl||"").slice(0,7)).filter(Boolean).sort(),end=ms.length?ms[ms.length-1]:today().slice(0,7);

@@ -5,6 +5,7 @@
 dashboard-paket/
 ├── server.js            server Express + API MySQL + export Excel
 ├── database.sql         tabel + data awal (146 lokasi, 13 paket)
+├── migrasi-status-dari-lokasi.sql   dijalankan sekali jika database lama sudah diimport
 ├── package.json         daftar modul
 ├── .env.example         contoh pengaturan (salin menjadi .env)
 ├── ganti-password.js    alat untuk mengganti password user
