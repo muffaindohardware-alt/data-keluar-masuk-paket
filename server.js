@@ -38,7 +38,7 @@ app.use(
 app.use(express.static(path.join(__dirname, "public")));
 
 /* ---------- helper ---------- */
-const ROLE = { hardware: "Hardware", cs: "Customer Service" };
+const ROLE = { hardware: "Hardware", cs: "Customer Service", visit: "Pengunjung" };
 const STATUS = ["urgent", "segera", "terkirim", "belum", "selesai", "dari_lokasi"];
 const LABEL = { urgent: "Belum Dikirim - Urgent", segera: "Belum Dikirim - Segera", terkirim: "Terkirim", belum: "Belum Kembali", selesai: "Selesai", dari_lokasi: "Kiriman dari Lokasi" };
 const BULAN = ["", "januari", "februari", "maret", "april", "mei", "juni", "juli", "agustus", "september", "oktober", "november", "desember"];
@@ -54,6 +54,14 @@ const wrap = (fn) => (req, res) =>
   });
 const auth = (req, res, next) => (req.session.user ? next() : res.status(401).json({ error: "Silakan login terlebih dahulu." }));
 
+// Akun pengunjung (visit) hanya boleh melihat: semua perubahan data ditolak
+app.use("/api", (req, res, next) => {
+  const bebas = ["/login", "/logout"].includes(req.path);
+  if (!bebas && req.method !== "GET" && req.session.user && req.session.user.ro)
+    return res.status(403).json({ error: "Akun pengunjung hanya bisa melihat data." });
+  next();
+});
+
 /* ---------- login ---------- */
 const gagal = new Map(); // pembatas percobaan login per IP
 app.post("/api/login", wrap(async (req, res) => {
@@ -67,7 +75,7 @@ app.post("/api/login", wrap(async (req, res) => {
     throw bad("Username atau password salah.", 401);
   }
   gagal.delete(ip);
-  req.session.user = { id: u.id_user, nama: u.nama, role: ROLE[u.role] };
+  req.session.user = { id: u.id_user, nama: u.nama, role: ROLE[u.role], ro: u.role === "visit" };
   res.json(req.session.user);
 }));
 app.post("/api/logout", (req, res) => req.session.destroy(() => res.json({ ok: true })));
@@ -202,15 +210,20 @@ app.get("/api/export/:jenis", auth, wrap(async (req, res) => {
 
 /* ---------- jalankan ---------- */
 async function buatAkunAwal() {
+  // izinkan role "visit" pada tabel users (aman dijalankan berulang kali)
+  await pool.query("ALTER TABLE users MODIFY role ENUM('hardware','cs','visit') NOT NULL");
   const [[{ n }]] = await pool.query("SELECT COUNT(*) n FROM users");
-  if (n) return;
+  const [[{ v }]] = await pool.query("SELECT COUNT(*) v FROM users WHERE role='visit'");
   const akun = [
     ["hardware", "Tim Hardware", "hardware", process.env.PASS_HARDWARE || "hardware2026"],
     ["cs", "Customer Service", "cs", process.env.PASS_CS || "cs2026"],
+    ["visit", "Pengunjung", "visit", process.env.PASS_VISIT || "visit2026"],
   ];
-  for (const [u, nama, role, pw] of akun)
+  for (const [u, nama, role, pw] of akun) {
+    if (role === "visit" ? v : n) continue; // hardware/cs hanya dibuat saat tabel kosong; visit dibuat jika belum ada
     await pool.query("INSERT INTO users (username,nama,role,password_hash) VALUES (?,?,?,?)", [u, nama, role, await bcrypt.hash(pw, 10)]);
-  console.log("Akun awal dibuat: hardware dan cs (ganti password dengan: node ganti-password.js)");
+    console.log("Akun dibuat:", u, "(ganti password dengan: node ganti-password.js " + u + " passwordbaru)");
+  }
 }
 (async () => {
   try {

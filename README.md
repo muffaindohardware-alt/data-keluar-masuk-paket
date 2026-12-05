@@ -28,6 +28,9 @@ dashboard-paket/
 |---|---|
 | hardware | hardware2026 |
 | cs | cs2026 |
+| visit | visit2026 |
+
+Akun `visit` hanya bisa melihat data (tombol tambah dan edit disembunyikan, perubahan ditolak server). Akun ini dibuat otomatis saat server dijalankan jika belum ada.
 
 Akun dibuat otomatis saat server pertama kali jalan. Ganti password:
 `node ganti-password.js hardware passwordbaru`

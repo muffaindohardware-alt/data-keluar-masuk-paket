@@ -210,7 +210,7 @@ CREATE TABLE `users` (
   `id_user` int(11) NOT NULL AUTO_INCREMENT,
   `username` varchar(50) NOT NULL,
   `nama` varchar(100) NOT NULL,
-  `role` enum('hardware','cs') NOT NULL,
+  `role` enum('hardware','cs','visit') NOT NULL,
   `password_hash` varchar(100) NOT NULL,
   PRIMARY KEY (`id_user`),
   UNIQUE KEY `uk_username` (`username`)

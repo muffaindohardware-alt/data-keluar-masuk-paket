@@ -20,7 +20,7 @@ $("th").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"li
 
 /* ---- API & login (sesi di server) ---- */
 const api=async(url,opt)=>{const r=await fetch(url,{credentials:"same-origin",headers:{"Content-Type":"application/json"},...opt});let d=null;try{d=await r.json()}catch(e){}if(!r.ok){if(r.status===401&&me){location.reload()}throw new Error(d&&d.error||"Terjadi kesalahan ("+r.status+")")}return d};
-const setMe=d=>{me={n:d.nama,r:d.role};enter()};
+const setMe=d=>{me={n:d.nama,r:d.role};document.body.classList.toggle("ro",!!d.ro);enter()};
 $("lf").onsubmit=async e=>{e.preventDefault();$("err").textContent="";try{setMe(await api("/api/login",{method:"POST",body:JSON.stringify({username:$("lu").value.trim(),password:$("lp").value})}))}catch(x){$("err").textContent=x.message}};
 $("lo").onclick=async()=>{try{await api("/api/logout",{method:"POST"})}catch(e){}location.reload()};
 function enter(){$("login").hidden=true;$("app").hidden=false;$("av").textContent=me.r[0];$("un").textContent=me.n;$("ur").textContent=me.r;loadAll();go("dash")}
