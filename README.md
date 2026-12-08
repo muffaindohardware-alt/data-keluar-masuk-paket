@@ -23,17 +23,6 @@ dashboard-paket/
    ```
 5. Buka http://localhost:3000
 
-## Login awal
-| Username | Password |
-|---|---|
-| hardware | hardware2026 |
-| cs | cs2026 |
-| visit | visit2026 |
-
-Akun `visit` hanya bisa melihat data (tombol tambah dan edit disembunyikan, perubahan ditolak server). Akun ini dibuat otomatis saat server dijalankan jika belum ada.
-
-Akun dibuat otomatis saat server pertama kali jalan. Ganti password:
-`node ganti-password.js hardware passwordbaru`
 
 ## Catatan pemasangan di server
 - Jalankan terus-menerus dengan `pm2 start server.js --name paket`.
